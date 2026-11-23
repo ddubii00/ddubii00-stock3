@@ -41,7 +41,7 @@ test('the official USTECH100 embed follows all registered stock cards and mounts
   assert.equal(script.src,'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js');
   assert.equal(script.async,true);
   const config=JSON.parse(script.textContent);
-  assert.equal(config.symbol,'WHSELFINVEST:USTECH100CFD');assert.equal(config.interval,'3');
+  assert.equal(config.symbol,'WHSELFINVEST:USTECH100CFD');assert.equal(config.interval,'5');
   assert.equal(config.timezone,'Asia/Seoul');assert.equal(config.locale,'kr');assert.equal(config.autosize,true);
   assert.equal(config.allow_symbol_change,false);
   assert.equal(config.hide_top_toolbar,false);assert.equal(config.hide_legend,true);

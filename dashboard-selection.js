@@ -125,7 +125,7 @@
       catch(error){if(editing)message.textContent=`${error.message} · 서버 연결 후 다시 시도하세요.`;}
       finally{polling=false;}
     }
-    function setMode(next){if(!validMode(next))return;mode=next;rememberMode(mode,true);paint();}
+    function setMode(next){if(!validMode(next))return;rememberMode(next,true);if(mode===next)return;mode=next;paint();}
     for(let index=0;index<COUNT;index++){
       const row=doc.createElement('div');row.className='dashboard-selection-row';
       const label=doc.createElement('label');label.textContent=`${index+1}번`;
@@ -137,7 +137,7 @@
       row.append(label,select,clear);rows.appendChild(row);controls.push({select,clear});
     }
     doc.getElementById('openDashboardSelection').addEventListener('click',()=>{
-      paint();editing=true;dirty=false;draft=slots.slice();options();message.textContent=ready?'최대 4개 · 저장한 선택은 다른 컴퓨터와 공유됩니다.':'서버의 선택 목록을 확인하는 중입니다.';
+      entries=catalog(doc);editing=true;dirty=false;draft=slots.slice();options();message.textContent=ready?'최대 4개 · 저장한 선택은 다른 컴퓨터와 공유됩니다.':'서버의 선택 목록을 확인하는 중입니다.';
       saveButton.disabled=!ready;dialog.showModal();void sync();
     });
     doc.getElementById('closeDashboardSelection').addEventListener('click',()=>dialog.close());

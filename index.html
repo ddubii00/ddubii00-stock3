@@ -110,6 +110,7 @@
     .tradingview-card .tradingview-error { position:absolute; inset:0; z-index:4; display:grid; place-items:center; padding:12px; text-align:center; background:rgba(255,255,255,.96); color:#5f6b85; font-size:12px; }
     .technical-legend { display:flex; align-items:center; gap:11px; flex-wrap:wrap; margin:2px 0 7px; color:var(--muted); font-size:11px; font-weight:850; }
     .legend-chip { display:inline-flex; align-items:center; gap:4px; cursor:pointer; user-select:none; transition:opacity .15s ease; }
+    button.legend-chip { border:0; background:none; padding:0; color:inherit; font:inherit; }
     .legend-chip.off { opacity:.32; }
     .legend-dot { width:16px; height:3px; border-radius:99px; display:inline-block; }
     .chart-reference-values { position:absolute; top:11px; right:64px; z-index:55; display:flex; gap:6px; align-items:center; pointer-events:none; }
@@ -795,13 +796,13 @@
       <div class="card span-6 night-card">
         <div class="head-row"><div class="title">코스피 선물</div><div class="market-state" id="state-kospi-night">장상태 확인 중</div></div>
         <div class="chart-note">KOSPI200 선물 최근 36시간 1분봉 · 주간·야간 거래 포함</div>
-        <div class="asset-legend"><span style="color:#d92c2c">5분</span><span style="color:#1f5bd8">10분</span><span style="color:#0a9d58">20분</span><span style="color:#e4a11b">60분</span></div>
+        <div class="technical-legend asset-legend" aria-label="이동평균선 표시"><button type="button" class="legend-chip" data-series="5" style="color:#d92c2c">5분</button><button type="button" class="legend-chip" data-series="10" style="color:#1f5bd8">10분</button><button type="button" class="legend-chip" data-series="20" style="color:#0a9d58">20분</button><button type="button" class="legend-chip" data-series="60" style="color:#111827">60분</button></div>
         <div class="chart lw-chart plain-chart" id="lwchart-KOSPI_NIGHT_FUTURES"></div>
       </div>
       <div class="card span-6 night-card">
         <div class="head-row"><div class="title">나스닥100 선물</div><div class="market-state" id="state-nasdaq-night">장상태 확인 중</div></div>
         <div class="chart-note">CME E-mini Nasdaq-100 최근 36시간 1분봉 · 거래소 현지 시각</div>
-        <div class="asset-legend"><span style="color:#d92c2c">5분</span><span style="color:#1f5bd8">10분</span><span style="color:#0a9d58">20분</span><span style="color:#e4a11b">60분</span></div>
+        <div class="technical-legend asset-legend" aria-label="이동평균선 표시"><button type="button" class="legend-chip" data-series="5" style="color:#d92c2c">5분</button><button type="button" class="legend-chip" data-series="10" style="color:#1f5bd8">10분</button><button type="button" class="legend-chip" data-series="20" style="color:#0a9d58">20분</button><button type="button" class="legend-chip" data-series="60" style="color:#111827">60분</button></div>
         <div class="chart lw-chart plain-chart" id="lwchart-NASDAQ_FUTURES"></div>
       </div>
 
@@ -986,8 +987,8 @@
   <script src="./three-line-break.js"></script>
   <script src="./stock-chart-picker.js"></script>
   <script src="./stock-chart-list.js"></script>
-  <script src="./tradingview-card.js?v=20261103-widget-state"></script>
-  <script src="./dashboard-selection.js?v=20261103-widget-state"></script>
+  <script src="./tradingview-card.js?v=20261123-five-minute"></script>
+  <script src="./dashboard-selection.js?v=20261123-five-minute"></script>
   <script src="./market-header.js"></script>
   <script src="./access-client.js?v=20261103-widget-state"></script>
   <script>
@@ -1767,6 +1768,7 @@
           if (!target) return;
           chip.dataset.series = target;
           chip.classList.toggle('off', inst.toggles[target] === false);
+          if (chip.tagName === 'BUTTON') chip.setAttribute('aria-pressed', String(inst.toggles[target] !== false));
         });
       };
       legend.addEventListener('click', (event) => {

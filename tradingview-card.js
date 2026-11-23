@@ -4,7 +4,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const SYMBOL='WHSELFINVEST:USTECH100CFD';
-  const INTERVAL='3';
+  const INTERVAL='5';
   const layouts=new WeakMap();
   function refreshLayout(doc){layouts.get(doc)?.schedule();}
   function mountAfterStocks(doc){
