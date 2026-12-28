@@ -1,12 +1,8 @@
 {
   "source": "TradingView KRX V-KOSPI 200 Futures Continuous",
   "symbol": "KRX:VKI1!",
-  "updatedAt": "2026-12-24T15:03:08.096Z",
+  "updatedAt": "2026-12-28T18:06:12.971Z",
   "series": [
-    {
-      "date": "2026-03-06",
-      "close": 2318.19
-    },
     {
       "date": "2026-03-09",
       "close": 2214.55
@@ -802,6 +798,10 @@
     {
       "date": "2026-12-24",
       "close": 1956.65
+    },
+    {
+      "date": "2026-12-28",
+      "close": 1942.05
     }
   ]
 }
